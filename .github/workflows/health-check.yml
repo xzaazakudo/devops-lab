@@ -1,0 +1,21 @@
+
+name: Server Health Check
+
+on:
+  push:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+jobs:
+  health-check:
+    name: Run Linux Health Check
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v4
+
+      - name: Run Health Check Script
+        run: bash ./health-check.sh
