@@ -1,9 +1,12 @@
-#!/bin/bash
+:#!/bin/bash
+ENVIRONMENT="${ENVIRONMENT:-DEV}"
+
 
 echo "=============================="
 echo "     SERVER HEALTH CHECK"
 echo "=============================="
 
+echo "Environment: $ENVIRONMENT"
 echo ""
 echo "Hostname:"
 hostname
