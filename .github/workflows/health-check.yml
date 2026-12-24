@@ -19,3 +19,7 @@ jobs:
 
       - name: Run Health Check Script
         run: bash ./health-check.sh
+
+
+      - name: Test Failure
+        run: exit 1
