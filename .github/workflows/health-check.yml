@@ -25,3 +25,14 @@ jobs:
         env:
           ENVIRONMENT: TEST
         run: bash ./health-check.sh
+
+      - name: Verify GitHub Secret
+        env:
+          DEMO_TOKEN: ${{ secrets.DEMO_TOKEN }}
+        run: |
+          if [ -n "$DEMO_TOKEN" ]; then
+            echo "Secret is configured."
+          else
+            echo "Secret is missing."
+            exit 1
+          fi
