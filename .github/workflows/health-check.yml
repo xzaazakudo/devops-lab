@@ -13,10 +13,13 @@ jobs:
     name: Run Linux Health Check
     runs-on: ubuntu-latest
 
-    steps:
+
+ steps:
       - name: Checkout source code
         uses: actions/checkout@v4
 
+      - name: Validate Bash Syntax
+        run: bash -n health-check.sh
+
       - name: Run Health Check Script
         run: bash ./health-check.sh
-
